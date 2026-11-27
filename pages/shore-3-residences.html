@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shore 3 Residences | Kathleen's Staycation</title>
+  <link rel="stylesheet" href="../styles/style.css">
+  <style>
+    .shore-carousel .property-slides img {
+      aspect-ratio: 4 / 3;
+    }
+  </style>
+</head>
+
+<body class="home-page">
+  <header class="home-header">
+    <a class="home-brand" href="../index.html">
+      <span class="home-logo">
+        <img src="../images/ChatGPT Image 22 Nov 2026, 19_35_16.png" alt="">
+      </span>
+      <span>Kathleen's Staycation</span>
+    </a>
+
+    <a class="facebook-link" href="https://www.facebook.com/p/Kathleen-Staycation-61596638945918/" aria-label="Kathleen&#39;s Staycation on Facebook">
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+        <circle cx="22" cy="22" r="16" fill="#0866ff"/>
+        <path fill="#fff" d="M24 38V24h4.6l.7-5.4H24v-3.4c0-1.6.4-2.7 2.7-2.7h2.8V7.7c-.5-.1-2.2-.2-4.1-.2-4.1 0-6.9 2.5-6.9 7.1v4h-4.6V24h4.6v14z"/>
+      </svg>
+    </a>
+
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li>
+          <details class="apartments-menu">
+            <summary>Apartments</summary>
+            <ul class="apartment-options">
+              <li><a href="bloom-residences.html">Bloom Residences</a></li>
+              <li><a href="red-residences.html">Red Residences</a></li>
+              <li>
+                <details class="shore-menu">
+                  <summary>Shore 3</summary>
+                  <ul class="shore-options">
+                    <li><a href="shore-3-residences.html" aria-current="page">Shore 3</a></li>
+                    <li><a href="shore-3-coming-soon.html">Coming soon</a></li>
+                  </ul>
+                </details>
+              </li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <details class="mobile-menu">
+      <summary aria-label="Main menu">☰</summary>
+      <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li>
+          <details class="apartments-menu">
+            <summary>Apartments</summary>
+            <ul class="apartment-options">
+              <li><a href="bloom-residences.html">Bloom Residences</a></li>
+              <li><a href="red-residences.html">Red Residences</a></li>
+              <li>
+                <details class="shore-menu">
+                  <summary>Shore 3</summary>
+                  <ul class="shore-options">
+                    <li><a href="shore-3-residences.html" aria-current="page">Shore 3</a></li>
+                    <li><a href="shore-3-coming-soon.html">Coming soon</a></li>
+                  </ul>
+                </details>
+              </li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </details>
+  </header>
+
+  <main class="home-main">
+    <section class="home-intro property-intro" aria-labelledby="shore-title">
+      <div>
+        <h1 id="shore-title">Shore 3 Residences</h1>
+        <p class="property-location">Pasay, Metro Manila</p>
+
+        <p>
+          Make yourself at home at Shore 3 Residences in Pasay. The condo
+          has an air-conditioned bedroom, a lounge with a sofa and TV,
+          and a kitchen with a dining table.
+        </p>
+
+        <details class="booking-status">
+          <summary class="home-button">Book now</summary>
+          <div class="booking-message">
+            <strong>Available for short stays</strong>
+            <p>Online booking is coming soon.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="property-carousel shore-carousel">
+        <div class="property-slides"
+             id="shore-slides"
+             role="region"
+             aria-label="Shore 3 Residences photos"
+             tabindex="0">
+          <figure>
+            <img src="../images/shore3/photo3.jpg"
+                 alt="Bed with a teal runner beside dark curtains and a wall-mounted air conditioner">
+            <figcaption>Bedroom</figcaption>
+          </figure>
+
+          <figure>
+            <img src="../images/shore3/photo2.jpg"
+                 alt="Open living and dining area with a wall-mounted TV and kitchen" loading="lazy">
+            <figcaption>Living and dining area</figcaption>
+          </figure>
+
+          <figure>
+            <img src="../images/shore3/photoEettafel.jpg"
+                 alt="Dining table set beside the kitchen counter" loading="lazy">
+            <figcaption>Kitchen and dining table</figcaption>
+          </figure>
+        </div>
+
+        <button class="property-arrow property-arrow-prev"
+                type="button" id="shore-prev"
+                aria-label="Previous photo" aria-controls="shore-slides">←</button>
+        <button class="property-arrow property-arrow-next"
+                type="button" id="shore-next"
+                aria-label="Next photo" aria-controls="shore-slides">→</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="home-footer">
+    <p>&copy; 2026 Kathleen’s Staycation. All rights reserved.</p>
+    <p>
+      Website created by
+      <a href="https://www.chopsueywebdesign.nl/">ChopSuey Webdesign</a>
+    </p>
+  </footer>
+
+  <script>
+    const shoreSlides = document.getElementById("shore-slides");
+
+    const captions = shoreSlides.querySelectorAll("figcaption");
+    captions.forEach((caption, index) => {
+      caption.append(` · Photo ${index + 1} of ${captions.length}`);
+    });
+
+    document.getElementById("shore-prev").addEventListener("click", () => {
+      shoreSlides.scrollBy({ left: -shoreSlides.clientWidth });
+    });
+
+    document.getElementById("shore-next").addEventListener("click", () => {
+      shoreSlides.scrollBy({ left: shoreSlides.clientWidth });
+    });
+  </script>
+</body>
+</html>

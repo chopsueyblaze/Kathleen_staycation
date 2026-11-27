@@ -1,44 +1,141 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta charset="utf-8">
-<title>Kathleen's Staycation</title>
-<link rel="stylesheet" href="styles/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+        content="Explore Kathleen's Staycation condos in Makati, Parañaque, and Pasay.">
+  <title>Kathleen's Staycation | Metro Manila Condos</title>
+  <link rel="stylesheet" href="styles/style.css">
 </head>
+<body class="home-page">
+  <header class="home-header">
+    <a class="home-brand" href="index.html">
+      <span class="home-logo">
+        <img src="images/ChatGPT Image 22 Nov 2026, 19_35_16.png" alt="">
+      </span>
+      <span>Kathleen's Staycation</span>
+    </a>
 
-<body>
-<header>
-  <div id="logo"> <img src="images\Copilot_20260614_172635.png" alt="" width="398" height="285"> </div>
-  <nav>
-    <ul>
-      <li><a href="index.html">Home</a></li>
-      <li><a href="pages/condos.html">apartments</a></li>
-      <li><a href="#page/contact.html">Contact</a></li>
-	  <!--<li><a href="#">Advertisments</a></li>-->
+    <a class="facebook-link" href="https://www.facebook.com/p/Kathleen-Staycation-61596638945918/" aria-label="Kathleen&#39;s Staycation on Facebook">
+      <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+        <circle cx="22" cy="22" r="16" fill="#0866ff"/>
+        <path fill="#fff" d="M24 38V24h4.6l.7-5.4H24v-3.4c0-1.6.4-2.7 2.7-2.7h2.8V7.7c-.5-.1-2.2-.2-4.1-.2-4.1 0-6.9 2.5-6.9 7.1v4h-4.6V24h4.6v14z"/>
+      </svg>
+    </a>
+
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li>
+          <details class="apartments-menu">
+            <summary>Apartments</summary>
+            <ul class="apartment-options">
+              <li><a href="pages/bloom-residences.html">Bloom Residences</a></li>
+              <li><a href="pages/red-residences.html">Red Residences</a></li>
+              <li>
+                <details class="shore-menu">
+                  <summary>Shore 3</summary>
+                  <ul class="shore-options">
+                    <li><a href="pages/shore-3-residences.html">Shore 3</a></li>
+                    <li><a href="pages/shore-3-coming-soon.html">Coming soon</a></li>
+                  </ul>
+                </details>
+              </li>
+            </ul>
+          </details>
+        </li>
+        <li><a href="pages/contact.html">Contact</a></li>
+      </ul>
+    </nav>
+
+    <details class="mobile-menu">
+      <summary aria-label="Main menu">☰</summary>
+      <ul>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+       <li>
+  <details class="apartments-menu">
+    <summary>Apartments</summary>
+    <ul class="apartment-options">
+      <li><a href="#bloom-residences">Bloom Residences</a></li>
+      <li><a href="#red-residences">Red Residences</a></li>
+      <li>
+        <details class="shore-menu">
+          <summary>Shore 3</summary>
+          <ul class="shore-options">
+            <li><a href="pages/shore-3-residences.html">Shore 3</a></li>
+            <li><a href="pages/shore-3-coming-soon.html">Coming soon</a></li>
+          </ul>
+        </details>
+      </li>
     </ul>
-  </nav>
-	</header>
- 
-  <main>
-   <section class="intro-section">
-        <h1>Welcome to Kathleen's Staycation</h1>
-        <p class="tagline">Your premier urban escape across Metro Manila.</p>
-        <hr class="divider">
-        <p class="description">
-            Experience the perfect blend of city convenience and resort-style relaxation. At Kathleen's Staycation, we offer beautifully curated spaces designed for travelers, families, and anyone looking to unwind in comfort. 
-            <br><br>
-            Whether you are exploring the vibrant business and shopping districts of <strong>Makati City</strong>, enjoying a peaceful neighborhood retreat in <strong>Parañaque City</strong>, or soaking in the ultimate bayside holiday vibe at <strong> Pasay City</strong>, we have the perfect stay waiting for you. 
-            <br><br>
-            Take a break from the daily rush and discover your next home-away-from-home.
+  </details>
+</li>
+        <li><a href="pages/contact.html">Contact</a></li>
+      </ul>
+    </details>
+  </header>
+
+  <main class="home-main">
+    <section class="home-intro">
+      <div>
+        <h1>Make yourself at home in Metro Manila</h1>
+        <p>
+          Explore Kathleen's Staycation in Makati, Parañaque, and Pasay.
+          Take a break from the daily rush and find a place to unwind
+          after a day in the city.
         </p>
+        <a class="home-button" href="#stay-title">Explore the apartments</a>
+      </div>
+
+      <figure>
+        <img src="images/20240531_114332.jpg" alt="Lobby at Bloom Residences">
+        <figcaption>
+          <strong>Bloom Residences, Parañaque</strong><br>
+          A glimpse of the welcoming lobby at Bloom Residences.
+          Upstairs, our condo has two air-conditioned bedrooms
+          and a living and dining area where you can relax after a day out.
+        </figcaption>
+      </figure>
     </section>
-		<img src="images/20240531_114332.jpg" class="photo-cell" alt=" enterence bloom residences">
-	
   </main>
 
-	<footer>
-		<p>&copy; 2026 ChopsueyWebdesign</p>
-	</footer>
+  <section class="stay-section" aria-labelledby="stay-title">
+    <h2 id="stay-title">Find your stay</h2>
+
+    <div class="stay-grid">
+     <article class="stay-card" id="bloom-residences">
+        <img src="images/Bloom_residences/Messenger_creation_4CCD31F5-8AAF-424B-A308-E2AFA8D0C13C.jpeg"
+             alt="Living and dining area at Bloom Residences"
+             loading="lazy">
+        <h3><a href="pages/bloom-residences.html">Bloom Residences</a></h3>
+        <p>Parañaque · Two air-conditioned bedrooms</p>
+      </article>
+
+     <article class="stay-card" id="red-residences">
+        <img src="images/red_residences/Messenger_creation_6F097B5F-ED9A-45C7-AE7C-8F03BF4E7611.jpeg"
+             alt="Living area and bedroom doorway at Red Residences"
+             loading="lazy">
+        <h3><a href="pages/red-residences.html">Red Residences</a></h3>
+        <p>Makati</p>
+      </article>
+
+      <article class="stay-card" id="shore-3-residences">
+        <img src="images/shore3/photo3.jpg"
+             alt="Bedroom at Shore 3 Residences"
+             loading="lazy">
+        <h3><a href="pages/shore-3-residences.html">Shore 3 Residences</a></h3>
+        <p>Pasay</p>
+      </article>
+    </div>
+  </section>
+
+  <footer class="home-footer">
+    <p>&copy; 2026 Kathleen’s Staycation. All rights reserved.</p>
+    <p>
+      Website created by
+      <a href="https://www.chopsueywebdesign.nl/">ChopSuey Webdesign</a>
+    </p>
+  </footer>
 </body>
 </html>

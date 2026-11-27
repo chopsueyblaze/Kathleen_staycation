@@ -1,90 +1,643 @@
-*{
-	margin: 0px;
-	padding: 0px;
-	box-sizing: border-box;
+/* Shared styles */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-body{
-	background-color: blanchedalmond;
+
+body {
+  background-color: blanchedalmond;
 }
-header{
-	box-sizing: border-box;
-	background-image: url("../images/bckimage2.png");
-	background-position: center center;
-	background-size: cover;
-	background-repeat: no-repeat;
+
+header {
+  background: url("../images/bckimage2.png") center / cover no-repeat;
 }
-#logo{
-	display: flex;
-	justify-content: space-around;
-	padding-left: 40px;
-	}
-nav{
-	background-color: #D7BC93;
-	padding: 20px 5px;
+
+#logo {
+  display: flex;
+  justify-content: space-around;
+  padding-left: 40px;
 }
-nav ul{
-	display: flex;
-	justify-content: space-around;
-	list-style-type: none;
-	
+
+nav {
+  padding: 20px 5px;
+  background-color: #d7bc93;
 }
-nav ul li{
-	text-decoration: none;
-	
+
+nav ul {
+  display: flex;
+  justify-content: space-around;
+  list-style: none;
 }
-nav ul li a{
-	font-weight: bold;
-	color: black;
-	font-size: 18px;
-	text-decoration: none
+
+nav ul li a {
+  color: black;
+  font-size: 18px;
+  font-weight: bold;
+  text-decoration: none;
 }
-nav ul li a:hover{
-	font-weight: bolder;
-	font-size: 19px;
+
+nav ul li a:hover {
+  font-size: 19px;
+  font-weight: bolder;
 }
-.main{
-	display: flex
+
+.main {
+  display: flex;
 }
+
 .tagline {
-    font-size: 1.2rem;
-    font-family: Cambria, "Hoefler Text", "Liberation Serif", Times, "Times New Roman", "serif";
-    font-style: italic;
-    margin-bottom: 10px;
-	text-align: center;
+  margin-bottom: 10px;
+  font: italic 1.2rem Cambria, "Hoefler Text", "Liberation Serif", Times,
+    "Times New Roman", serif;
+  text-align: center;
 }
+
 .description {
-    font-size: 1.1rem;
-    line-height: 1.6;
-    color: #333;
-	margin-bottom: 10px;
+  margin-bottom: 10px;
+  color: #333;
+  font-size: 1.1rem;
+  line-height: 1.6;
 }
-aside{
-	flex: 1;
-	border:1px solid black;
-	padding: 12px;
+
+aside {
+  flex: 1;
+  border: 1px solid black;
+  padding: 12px;
 }
-main{
-	flex: 3;
-	border: 1px solid black;
-	padding: 20px;
+
+main {
+  flex: 3;
+  border: 1px solid black;
+  padding: 20px;
 }
-footer{
-	padding: 25px;
-	background-color: #D7BC93;
+
+h1 {
+  margin-bottom: 5px;
+  font-family: "Segoe UI", "DejaVu Sans", "Trebuchet MS", Verdana, sans-serif;
+  font-size: 60px;
+  text-align: center;
 }
-.UnderConstruction{
-	display: flex;
-	max-width: 650px;
+
+footer {
+  padding: 25px;
+  background-color: #d7bc93;
 }
-.Construction{
-	max-width: 100%;
+
+.UnderConstruction {
+  display: flex;
+  max-width: 650px;
 }
-.photo-cell{
-	max-width: 100%;
+
+.Construction,
+.photo-cell {
+  max-width: 100%;
 }
-h1{
-	margin-bottom: 5px;
-	font-family: Segoe, "Segoe UI", "DejaVu Sans", "Trebuchet MS", Verdana, "sans-serif";
-	font-size: 60px;
-	text-align: center;
+
+/* Page layout and header */
+
+.home-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #fffdf8;
+  color: #28231d;
+  font: 1rem/1.6 system-ui, sans-serif;
+}
+
+.home-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  padding: 0.25rem max(3%, calc(50% - 42rem));
+  background: #fffdf8;
+}
+
+.facebook-link {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+.home-header > .facebook-link {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+}
+
+.home-header::after {
+  content: "";
+  position: absolute;
+  inset-inline: max(3%, calc(50% - 42rem));
+  bottom: 0;
+  border-bottom: 1px solid #dfd5c6;
+  pointer-events: none;
+}
+
+.home-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  min-width: 0;
+  text-decoration: none;
+}
+
+.home-brand .home-logo {
+  flex: 0 0 90px;
+}
+
+.home-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.home-brand > span:last-child {
+  color: #164650;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.2rem, 2.2vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  .home-brand > span:last-child {
+    background-image: linear-gradient(100deg, #164650, #9c4f1e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* Navigation */
+
+.home-header > nav,
+.home-header > .mobile-menu {
+  position: relative;
+  z-index: 1;
+}
+
+.home-header > nav {
+  padding: 0;
+  background: transparent;
+}
+
+.home-header > nav > ul {
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  column-gap: 1.25rem;
+}
+
+.home-header > nav a,
+.home-header > nav a:hover,
+.apartments-menu > summary {
+  color: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.home-header > nav > ul > li > a {
+  display: inline-block;
+  padding-block: 0.6rem;
+}
+
+.home-header a[aria-current="page"],
+.home-header nav a:hover,
+.mobile-menu a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.apartments-menu {
+  position: relative;
+}
+
+.apartments-menu > summary {
+  padding-block: 0.6rem;
+  cursor: pointer;
+}
+
+.apartments-menu > .apartment-options {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  display: block;
+  min-width: 13rem;
+  padding: 0.25rem;
+  border: 1px solid #dfd5c6;
+  border-radius: 0.5rem;
+  background-color: #fffdf8;
+  list-style: none;
+}
+
+.apartments-menu .apartment-options a {
+  display: block;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.25rem;
+}
+
+.shore-menu > summary {
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.25rem;
+  font-weight: 600;
+  list-style-position: inside;
+  cursor: pointer;
+}
+
+.shore-menu > summary:hover,
+.apartment-options a:hover {
+  background-color: #f8f4ec;
+}
+
+.apartment-options .shore-options {
+  display: block;
+  margin: 0 0 0.25rem 0.75rem;
+  padding: 0 0 0 0.25rem;
+  border-inline-start: 1px solid #dfd5c6;
+  list-style: none;
+}
+
+.mobile-menu {
+  display: none;
+}
+
+.home-page a:focus-visible,
+.home-page summary:focus-visible,
+.property-arrow:focus-visible,
+.property-slides:focus-visible {
+  outline: 2px solid #80591f;
+  outline-offset: 4px;
+}
+
+/* Intro */
+
+.home-main {
+  flex: none;
+  width: min(94%, 84rem);
+  margin: 1.5rem auto;
+  padding: clamp(2rem, 6vw, 5rem) clamp(1rem, 4vw, 4rem);
+  border: 0;
+  border-radius: 1rem;
+  background-color: #f8f4ec;
+}
+
+.home-intro {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+}
+
+.home-intro h1 {
+  margin-bottom: 1rem;
+  font: 500 clamp(2.5rem, 5.5vw, 5rem)/1.05 Georgia, serif;
+  text-align: left;
+}
+
+.home-intro p {
+  max-width: 38ch;
+  color: #54493d;
+  font-size: 1.125rem;
+}
+
+.home-intro img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+
+.home-intro figcaption {
+  margin-top: 0.5rem;
+  color: #54493d;
+  font-size: 0.9rem;
+}
+
+.home-button {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.4rem;
+  background-color: #463627;
+  color: #fffdf8;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.home-button:hover {
+  background-color: #634a33;
+}
+
+/* Apartment intro and booking */
+
+.property-intro h1 {
+  font-size: clamp(2.5rem, 4.5vw, 4.25rem);
+}
+
+.property-intro > div > p {
+  max-width: 52ch;
+  margin-bottom: 1rem;
+  padding-left: 0.85rem;
+  border-left: 2px solid #719398;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.property-intro > div > .property-location {
+  color: #164650;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.booking-status > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.booking-status > summary::-webkit-details-marker {
+  display: none;
+}
+
+.booking-message {
+  max-width: 28rem;
+  margin-top: 0.75rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #719398;
+  border-radius: 0.65rem;
+  background-color: #fffdf8;
+  color: #164650;
+}
+
+.booking-message strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.booking-message p {
+  color: #54493d;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.booking-message a {
+  color: #164650;
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+/* Main photo carousel */
+
+.property-carousel {
+  position: relative;
+  min-width: 0;
+}
+
+.property-slides {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.property-slides::-webkit-scrollbar {
+  display: none;
+}
+
+.property-slides > figure {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.property-slides img {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.property-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #dfd5c6;
+  border-radius: 50%;
+  background-color: #fffdf8;
+  color: #28231d;
+  font: inherit;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.property-arrow:hover {
+  background-color: #eee6d8;
+}
+
+.property-arrow-prev {
+  left: 0.75rem;
+}
+
+.property-arrow-next {
+  right: 0.75rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .property-slides {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Apartment gallery grid */
+
+.property-gallery {
+  margin-top: clamp(2rem, 5vw, 4rem);
+}
+
+.property-gallery h2 {
+  margin-bottom: 1rem;
+  font: 500 clamp(1.75rem, 3vw, 2.5rem)/1.15 Georgia, serif;
+}
+
+.property-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.property-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+
+.property-gallery figcaption {
+  margin-top: 0.4rem;
+  color: #54493d;
+  font-size: 0.95rem;
+}
+
+/* Find your stay */
+
+.stay-section {
+  width: min(94%, 84rem);
+  margin: 1rem auto 3rem;
+}
+
+.stay-section h2 {
+  margin-bottom: 1rem;
+  font: 500 clamp(2rem, 4vw, 3rem)/1.15 Georgia, serif;
+}
+
+.stay-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.stay-card {
+  overflow: hidden;
+  border-radius: 1rem;
+  background-color: #f8f4ec;
+  scroll-margin-top: 1rem;
+}
+
+.stay-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 65%;
+}
+
+.stay-card h3 {
+  margin: 1rem 1.25rem 0.25rem;
+  font: 600 1.5rem/1.2 Georgia, serif;
+}
+
+.stay-card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.stay-card h3 a:hover,
+.stay-card h3 a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.stay-card p {
+  margin: 0 1.25rem 1.25rem;
+  color: #54493d;
+}
+
+/* Footer */
+
+.home-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-top: auto;
+  padding: 1.25rem max(5vw, 1.25rem);
+  background-color: #eee6d8;
+}
+
+.home-footer a {
+  color: #164650;
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+/* Responsive layout */
+
+@media (min-width: 64rem) {
+  .stay-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 60rem) {
+  .property-gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 45rem) {
+  .home-header {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+
+  .home-header > nav {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: block;
+    flex: 0 0 auto;
+  }
+
+  .mobile-menu > summary {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    list-style: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+
+  .mobile-menu > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .mobile-menu > ul {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 14rem;
+    border: 1px solid #dfd5c6;
+    border-radius: 0.5rem;
+    background-color: #fffdf8;
+    list-style: none;
+  }
+
+  .mobile-menu a {
+    display: block;
+    padding: 0.65rem 1rem;
+    color: #28231d;
+    text-decoration: none;
+  }
+
+  .mobile-menu .apartments-menu > summary {
+    padding: 0.65rem 1rem;
+    list-style-position: inside;
+  }
+
+  .mobile-menu .apartment-options {
+    position: static;
+    min-width: 0;
+    margin: 0 0.5rem 0.5rem;
+  }
+
+  .home-intro,
+  .stay-grid,
+  .property-gallery-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
 }
